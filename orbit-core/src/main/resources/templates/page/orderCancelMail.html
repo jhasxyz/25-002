@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <title>주문 취소 안내</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 30px;">
+<!-- 메일 -->
+<div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #ddd; padding: 30px; border-radius: 8px;">
+    <!-- 메일: 제목 -->
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="font-size: 24px; font-weight: bold; color: #333333;">주문 취소 안내</h1>
+    </div>
+    <!-- 메일: 제목 / 본문 구분 -->
+    <div style="height: 0; margin-top: 15px; margin-bottom: 25px; border-top: 1px solid #f0f0f0;"></div>
+    <!-- 메일: 본문 -->
+    <div style="font-size: 16px; color: #333333; line-height: 1.6;">
+        <p>
+            <span th:text="${data.user.profileName}">{회원 프로필 이름}</span>님, 안녕하세요.
+        </p>
+        <p>
+            아래 주문 건이 <strong th:text="${data.order.stateType.getContent()}">{주문 취소}</strong> 처리되었습니다.
+        </p>
+        <div style="margin-top: 20px; background: #f8f8f8; padding: 20px; border-radius: 6px;">
+            <p><strong>주문 번호: </strong> <span th:text="${data.order.number}">{주문 번호}</span></p>
+            <p><strong>주문 이름: </strong> <span th:text="${data.order.name}">{주문 이름}</span></p>
+            <p><strong>주문 상태: </strong> <span th:text="${data.order.stateType.getContent()}">{주문 취소}</span></p>
+        </div>
+        <p style="margin-top: 30px;">
+            취소 및 환불 관련 사항은 마이페이지 또는 고객센터를 통해 확인하실 수 있습니다.
+        </p>
+        <p>
+            감사합니다.
+        </p>
+    </div>
+    <!-- 메일: 푸터 -->
+    <div style="font-size: 12px; color: #999999; margin-top: 40px; text-align: center;">
+        본 메일은 발신 전용입니다. 문의는 고객센터를 이용해 주세요.<br />
+        &copy; 2025 Orbit. All rights reserved.
+    </div>
+</div>
+</body>
+
+</html>

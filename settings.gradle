@@ -1,0 +1,5 @@
+rootProject.name = "orbit"
+include "orbit-api"
+include "orbit-api-user"
+include "orbit-api-user-partner"
+include "orbit-core"

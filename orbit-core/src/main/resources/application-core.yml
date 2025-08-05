@@ -1,0 +1,52 @@
+spring:
+  # REDIS 설정
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  # RDS 설정
+  datasource:
+    url: jdbc:mariadb://127.0.0.1:3306/orbit_db
+    username: root
+    password: dreamy
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MariaDBDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 100
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+        generate_statistics: false
+        globally_quoted_identifiers: true # 예약어 테이블/컬럼 이름 사용할 수 있도록 자동으로 백틱 처리
+    hibernate:
+      ddl-auto: update # create, create-drop, update, validate, none
+
+app:
+  aws:
+    access-key: ${AWS_ACCESS_KEY:xxx}
+    secret-key: ${AWS_SECRET_KEY:xxx}
+    s3:
+      base-url: ${AWS_S3_BASE_URL:https://s3.ap-northeast-2.amazonaws.com}
+      bucket-name: ${AWS_S3_BUCKET_NAME:xxx}
+      bucket-region: ${AWS_S3_BUCKET_REGION:ap-northeast-2}
+      open-bucket-name: ${AWS_S3_OPEN_BUCKET_NAME:xxx}
+      open-bucket-region: ${AWS_S3_OPEN_BUCKET_REGION:ap-northeast-2}
+    ses:
+      region: ${AWS_SES_REGION:ap-northeast-2}
+  toss-payment:
+    url: ${TOSS_PAYMENT_URL:https://api.tosspayments.com}
+    mid: ${TOSS_PAYMENT_MID:xxx}
+    secret-key: ${TOSS_PAYMENT_SECRET_KEY:xxx}
+  jwt:
+    key: jRpmH4kg6ckTA1Ze7wkPG4dwe4G3jpBYCAd6y0fUPPMg4X2z6c5SW9Lc6daQq7Dd2M6QeLYbN05A8JcVm6GRUYn2WLp4ULx6nTCH
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE # 바인딩 파라미터 확인용

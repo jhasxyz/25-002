@@ -1,0 +1,24 @@
+
+
+1. ProductGroupExpiryStateChangeJob
+
+1. 기간이 종료된 상품 그룹의 상태를 변경한다.
+
+
+1. SettlementCreateJob
+2. SettlementGroupCreateJob
+3. SettlementDocumentFileUploadToS3Job
+4. SettlementOrderDocumentFileUploadToS3Job
+5. SettlementDocumentMailSendToUserMasterJob
+6. SettlementDocumentMailSendToUserJob
+
+
+1. 주문 내역을 개별 정산한다.
+2. 개별 정산 내역을 정산 그룹 내역으로 통합한다.
+3. 정산서 S3 업로드
+4. 정산 주문서 S3 업로드
+5. 관리자 메일 발송 (S3 다운로드 후 첨부)
+6. 상품 관리자 메일 발송 (S3 다운로드 후 첨부)
+
+
+https://devnm.tistory.com/33

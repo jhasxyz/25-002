@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <title>정산 문서</title>
+
+    <!-- Pretendard 폰트 설정 -->
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 14px;
+            color: #333333;
+            margin: 0;
+            padding: 40px;
+        }
+        h1, h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            margin-top: 10px;
+            table-layout: fixed;
+        }
+        colgroup col {
+            width: 50%;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 8px 10px;
+            text-align: right;
+        }
+        th.label, td.label {
+            text-align: left;
+            font-weight: bold;
+            padding-right: 16px;
+        }
+        th:not(.label), td:not(.label) {
+            padding-left: 16px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            text-align: center;
+            color: #999999;
+        }
+    </style>
+</head>
+
+<body>
+<!-- 제목 -->
+<div class="section">
+    <h1>정산 문서</h1>
+    <p th:text="'정산 시점: ' + ${data.settleDate} + ' / 정산 지급 예정 시점: ' + ${data.settlePayOutDate}">{정산 시점: ____-__-__ / 정산 지급 예정 시점: ____-__-__}</p>
+</div>
+<!-- 파트너 정보 -->
+<div class="section">
+    <h2>파트너 정보</h2>
+    <table>
+        <colgroup>
+            <col />
+            <col />
+        </colgroup>
+        <tr>
+            <td class="label">이름</td>
+            <td th:text="${data.partner.profileName}">{파트너 프로필 이름}</td>
+        </tr>
+        <tr>
+            <td class="label">이메일</td>
+            <td th:text="${data.partner.profileEmail}">{파트너 이메일}</td>
+        </tr>
+        <tr>
+            <td class="label">전화 번호</td>
+            <td th:text="${data.partner.profilePhoneNumber}">{파트너 전화번호}</td>
+        </tr>
+    </table>
+</div>
+<!-- 상품 정보 -->
+<div class="section">
+    <h2>상품 정보</h2>
+    <table>
+        <colgroup>
+            <col />
+            <col />
+        </colgroup>
+        <tr>
+            <td class="label">상품 그룹</td>
+            <td th:text="${data.productGroup.programName}">{상품 그룹 이름}</td>
+        </tr>
+    </table>
+</div>
+<!-- 정산 내역 -->
+<div class="section">
+    <h2>정산 내역</h2>
+    <table>
+        <colgroup>
+            <col />
+            <col />
+        </colgroup>
+        <tr>
+            <th class="label">항목</th>
+            <th>금액(원)</th>
+        </tr>
+        <tr>
+            <td class="label">총 매출 금액</td>
+            <td th:text="${data.settlementGroup.totalSalesAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.totalSalesAmount, 3, 'COMMA')} + ' 원'">{총 매출 금액}</td>
+        </tr>
+        <tr>
+            <td class="label">총 결제 금액</td>
+            <td th:text="${data.settlementGroup.totalPaymentAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.totalPaymentAmount, 3, 'COMMA')} + ' 원'">{총 결제 금액}</td>
+        </tr>
+        <tr>
+            <td class="label">총 할인 금액</td>
+            <td th:text="${data.settlementGroup.totalPaymentDiscountAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.totalPaymentDiscountAmount, 3, 'COMMA')} + ' 원'">{총 할인 금액}</td>
+        </tr>
+        <tr>
+            <td class="label">수수료</td>
+            <td th:text="${data.settlementGroup.chargeAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.chargeAmount, 3, 'COMMA')} + ' 원'">{수수료}</td>
+        </tr>
+        <tr>
+            <td class="label">결제 대행 수수료</td>
+            <td th:text="${data.settlementGroup.paymentGatewayChargeAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.paymentGatewayChargeAmount, 3, 'COMMA')} + ' 원'">{결제 대행 수수료}</td>
+        </tr>
+        <tr>
+            <td class="label">결제 대행 수수료 부가세</td>
+            <td th:text="${data.settlementGroup.paymentGatewayChargeVatAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.paymentGatewayChargeVatAmount, 3, 'COMMA')} + ' 원'">{결제 대행 수수료 부가세}</td>
+        </tr>
+        <tr>
+            <td class="label"><strong>최종 정산 금액</strong></td>
+            <td style="font-weight: bold;" th:text="${data.settlementGroup.totalAmount == 0} ? '0 원' : ${#numbers.formatInteger(data.settlementGroup.totalAmount, 3, 'COMMA')} + ' 원'">{최종 정산 금액}</td>
+        </tr>
+    </table>
+</div>
+<!-- 푸터 -->
+<div class="footer">
+    본 문서는 자동으로 생성되었습니다. 문의 사항은 담당자에게 문의해 주세요.
+</div>
+</body>
+</html>

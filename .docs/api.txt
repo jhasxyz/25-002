@@ -1,0 +1,64 @@
+[localhost:8000/swagger-ui/index.html]
+[1.] 회원 로그인
+[POST] /api/users/login
+{
+  "userName": "user1",
+  "userPassword": "test"
+}
+
+--
+
+[localhost:8001/swagger-ui/index.html]
+[1.] 회원 로그인
+[POST] /api/users/login
+{
+  "userName": "user7",
+  "userPassword": "test"
+}
+[2.] 장바구니 생성
+[POST] /api/carts
+{
+  "cartProducts": [
+    {
+      "productId": 2,
+      "productQuantity": 2,
+      "cartProductOptions": [
+        {
+          "optionId": 1,
+          "optionChoice": "Y"
+        },
+        {
+          "optionId": 3,
+          "optionChoice": "Y"
+        }
+      ]
+    }
+  ]
+}
+[3.] 쿠폰 생성
+[POST] /api/coupons
+{
+  "promotionNumber": "777ARTCREW2"
+}
+[4.] 주문 생성
+[POST] /api/orders
+{
+  "cartId": 1,
+  "couponId": 5
+}
+[5.] 주문 완료
+[PATCH] /api/orders/{orderCode}/completion
+{
+  "code": "023f3a93-66eb-4188-aef8-020793cbe2d7",
+  "paymentKey": "",
+  "paymentAmount": 43200
+}
+--
+
+[localhost:8002/swagger-ui/index.html]
+[1.] 회원 로그인
+[POST] /api/users/login
+{
+  "userName": "user2",
+  "userPassword": "test"
+}

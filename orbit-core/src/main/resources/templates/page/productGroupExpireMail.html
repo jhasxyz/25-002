@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <title>상품 그룹 만료 안내</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 30px;">
+<!-- 메일 -->
+<div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #ddd; padding: 30px; border-radius: 8px;">
+    <!-- 메일: 제목 -->
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="font-size: 24px; font-weight: bold; color: #333333;">상품 그룹 만료 안내</h1>
+    </div>
+    <!-- 메일: 제목 / 본문 구분 -->
+    <div style="height: 0; margin-top: 15px; margin-bottom: 25px; border-top: 1px solid #f0f0f0;"></div>
+    <!-- 메일: 본문 -->
+    <div style="font-size: 16px; color: #333333; line-height: 1.6;">
+        <p>
+            <strong th:text="${data.productGroupCount}">{777}</strong>개의 공연/전시 상품 그룹의 판매 기간이
+            <strong th:text="${#temporals.format(data.expireDateTime, 'yyyy-MM-dd HH:mm')}">{2025-08-02 09:00}</strong>부로 만료되었습니다.
+        </p>
+        <p>
+            아래는 판매 종료된 상품 그룹 목록입니다:
+        </p>
+        <div style="margin-top: 20px; background: #f8f8f8; padding: 20px; border-radius: 6px;">
+            <ul style="padding-left: 20px; margin-top: 10px;" th:if="${data.productGroups != null}">
+                <li th:each="productGroup : ${data.productGroups}">
+                    <span th:text="|[ID: ${productGroup.id}] ${productGroup.programName}|">{[ID: 777] OOO 공연/전시}</span>
+                </li>
+            </ul>
+        </div>
+        <p style="margin-top: 30px;">
+            판매 종료된 상품 그룹은 더 이상 판매가 불가능하며,<br />
+            관련 정보를 확인하시려면 파트너 시스템을 이용해 주세요.
+        </p>
+        <p style="margin-top: 20px;">
+            앞으로도 좋은 상품과 콘텐츠 등록을 부탁드립니다.
+        </p>
+    </div>
+    <!-- 메일: 푸터 -->
+    <div style="font-size: 12px; color: #999999; margin-top: 40px; text-align: center;">
+        본 메일은 발신 전용입니다. 문의는 고객센터를 이용해 주세요.<br />
+        &copy; 2025 Orbit. All rights reserved.
+    </div>
+</div>
+</body>
+
+</html>

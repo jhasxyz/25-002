@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <title>회원 가입 안내</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 30px;">
+<!-- 메일 -->
+<div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #ddd; padding: 30px; border-radius: 8px;">
+    <!-- 메일: 제목 -->
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="font-size: 24px; font-weight: bold; color: #333333;">회원 가입 안내</h1>
+    </div>
+    <!-- 메일: 제목 / 본문 구분 -->
+    <div style="height: 0; margin-top: 15px; margin-bottom: 25px; border-top: 1px solid #f0f0f0;"></div>
+    <!-- 메일: 본문 -->
+    <div style="font-size: 16px; color: #333333; line-height: 1.6;">
+        <p>
+            <span th:text="${data.profileName}">{회원 프로필 이름}</span>님, 안녕하세요.
+        </p>
+        <p>
+            <strong th:text="${data.name}">{회원 이름(아이디)}</strong>로 회원 가입이 완료되었습니다.<br />
+            가입해 주셔서 진심으로 감사드립니다.
+        </p>
+        <p>
+            이 메일은 <strong th:text="${data.profileEmail}">{회원 프로필 이메일}</strong> 주소로 가입된 계정에 대한 알림입니다.
+        </p>
+        <p>
+            정상적으로 로그인이 되지 않거나 본인이 요청하지 않은 경우, 고객센터로 문의해 주세요.
+        </p>
+        <p style="margin-top: 30px;">
+            앞으로도 좋은 서비스로 보답하겠습니다.<br />
+            감사합니다.
+        </p>
+    </div>
+    <!-- 메일: 푸터 -->
+    <div style="font-size: 12px; color: #999999; margin-top: 40px; text-align: center;">
+        본 메일은 발신 전용입니다. 문의는 고객센터를 이용해 주세요.<br />
+        &copy; 2025 Orbit. All rights reserved.
+    </div>
+</div>
+</body>
+
+</html>
